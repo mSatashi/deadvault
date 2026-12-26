@@ -1,0 +1,25 @@
+[package]
+name = "deadvault"
+version = "0.1.0"
+edition = "2021"
+description = "A dead-man's switch encrypted vault — secrets auto-release if you stop checking in"
+license = "MIT"
+readme = "README.md"
+repository = "https://github.com/mSatashi/deadvault"
+keywords = ["dead-mans-switch", "encryption", "crypto", "security", "xchacha20"]
+categories = ["command-line-utilities", "cryptography"]
+
+[dependencies]
+clap = { version = "4", features = ["derive"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+argon2 = "0.5"
+chacha20poly1305 = "0.10"
+rand = "0.8"
+sha2 = "0.10"
+hex = "0.4"
+base64 = "0.22"
+
+[profile.release]
+lto = true
+strip = true
